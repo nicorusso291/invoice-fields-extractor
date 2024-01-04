@@ -1,2 +1,3 @@
 # ignores all .md files
 .env
+*.env
