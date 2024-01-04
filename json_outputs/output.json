@@ -1,0 +1,54 @@
+  ```json
+{
+ "res.partner": {
+  "name": "Mansilla Juan Jose y",
+  "street": "Pellegrini 1980",
+  "door": "",
+  "floor": "",
+  "num": "",
+  "apartment": "",
+  "zip": "1650",
+  "city": "San Martin",
+  "state_id": "AR-B",
+  "country_id": "AR",
+  "email": "info@westsolution.com.ar",
+  "phone": "5263-3967",
+  "mobile": "",
+  "is_company": true,
+  "company_type": "company",
+  "property_account_position_id": "",
+  "property_account_payable_id": "",
+  "property_account_receivable_id": "",
+  "document_type_id": ""
+ },
+ "account.move": {
+  "move_type": "out_invoice",
+  "journal_id": "",
+  "company_id": "",
+  "currency_id": "",
+  "partner_id": "",
+  "fiscal_position_id": "",
+  "invoice_date": "2022-08-12",
+  "invoice_date_due": "",
+  "is_debit_note": false,
+  "currency_rate": ""
+ },
+ "account.move.line": [
+  {
+   "move_id": "",
+   "quantity": 1,
+   "price_unit": 1205.79,
+   "discount": 0.00,
+   "currency_id": "",
+   "partner_id": "",
+   "product_id": "",
+   "tax_ids": "",
+   "tax_line_id": "",
+   "exclude_from_invoice_tab": false
+  }
+ ],
+ "product.product": {
+  "name": "MOUSE LOGITECH WIRELESS M170 BLUE"
+ }
+}
+```

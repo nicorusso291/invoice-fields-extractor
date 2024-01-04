@@ -1,0 +1,68 @@
+# res.partner
+{
+    'name': char,	# Nombre de la empresa que emite la factura
+    'vat': char,	# CUIT, DNI, etc
+    'street': char,	
+    'door': char,
+    'floor': char,
+    'num': char,
+    'apartment': char,
+    'zip': char,	# Codigo postal
+    'city': char,
+    'state_id': int (related to res.country.state),
+    'country_id': int (related to res.country),
+    'email': char,
+    'phone': char,
+    'mobile': char,
+    'is_company': bool,		# Persona fisica o juridiCA
+    'company_type': selection(	# Persona fisica o juridiCA
+        'person',
+        'company',
+    ),
+    'property_account_position_id': int (related to account.fiscal.position), # Condicion IVA
+    'property_account_payable_id': int (related to account.account),
+    'property_account_receivable_id': int (related to account.account),
+    'document_type_id': int (related to res.document.type),	# Tipo de documento ingresado en VAT
+}
+
+# account.move
+{
+    'move_type': selection(	# Tipo de comprobante, van a ser todos IN 
+        'out_invoice',
+        'out_refund',
+        'in_invoice',
+        'in_refund',
+    ),
+    'journal_id': int (m2o related to account.journal),
+    'company_id': int (m2o related to res.company),
+    'currency_id': int (m2o related to res.currency),
+    'partner_id': int (m2o related to res.partner),
+    'fiscal_position_id': int (m2o related to account.fiscal.position),
+    'invoice_date': date,			# fecha de factura
+    'invoice_date_due': date,			# fecha vencimiento factura
+    'is_debit_note': bool,
+    'currency_rate': float,
+}
+## Only for suppliers
+{
+    'supplier_move_reference': char, 		# numero de comprobante completo
+}
+
+# account.move.line  # items de la factura
+{
+    'move_id': int (m2o related to account.move), # id de la factura (id generado por el sistema, no esta en la factura)
+    'quantity': float,				  # cantidad del item
+    'price_unit': float,			  
+    'discount': float,
+    'currency_id': int (m2o related to res.currency),
+    'partner_id': int (m2o related to res.partner),
+    'product_id': int (m2o related to product.product),	# id del producto cargado en odoo
+    'tax_ids': int (m2m related to account.tax),
+    'tax_line_id': int (m2o related to account.tax),
+    'exclude_from_invoice_tab': bool,			# false siempre
+}
+
+# product.product
+{
+    'name': char,		# en caso de crear un item, agregar la descripcion
+}
