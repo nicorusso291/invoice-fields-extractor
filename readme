@@ -1,0 +1,16 @@
+Instructions:
+Building and Running for Production:
+
+Build your image: docker build -t script .
+Run your container: docker run -p 8000:8000 script
+Using Docker Compose for Development:
+
+Start your service: docker-compose up --build
+Your app should be accessible at http://localhost:5000.
+Notes:
+Volumes: In the docker-compose.yml, the volumes section mounts the current directory (your project) into the /usr/src/app directory inside the container. This means changes to your local filesystem will be reflected in the container and vice versa.
+Ports: The ports section exposes port 5000 (the default Flask port) on your local machine to port 5000 on the container.
+Environment Variables: FLASK_ENV=development tells Flask to run in development mode, which enables features like hot reloading and debugger.
+
+Testing
+curl -X POST -F 'document=@path_to_your_document.pdf' http://127.0.0.1:5000/process_document
