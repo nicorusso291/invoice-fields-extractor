@@ -6,6 +6,7 @@ import pathlib
 import textwrap
 import os
 import argparse
+import traceback
 
 #import gdown
 import google.generativeai as genai
@@ -34,8 +35,16 @@ def process_document(file):
     text = page.extract_text()
     img = convert_from_path(file)
     response = model.generate_content(["Extrae todos los datos e items de esta factura, donde en el encabezado aparecen los datos de la empresa emisora de la misma, en un archivo Json respetando el siguiente los siguientes campos" + template + "y consolidalo con" + text + ". Agregar un booleano que sea verdadero si la suma de los items es igual al importe total de la factura", img[0]], stream=True)
-    response.resolve()
-    return {'ok': True, 'response': response.text}
+    try:
+        response.resolve()
+        # Extract the JSON part from the string
+        json_part = response.text.split('```json\n', 1)[1].rsplit('\n```', 1)[0]
+        # Convert the JSON string into a Python dictionary
+        data = json.loads(json_part)
+    except Exception as e:
+        return {'ok': False, 'response': traceback.format_exc()}
+    else:
+        return {'ok': True, 'response': data}
 
 if __name__ == "__main__":
     main()
