@@ -34,8 +34,8 @@ def process_document(file):
     page = reader.pages[0]
     text = page.extract_text()
     img = convert_from_path(file)
-    response = model.generate_content(["Extrae todos los datos e items de esta factura, donde en el encabezado aparecen los datos de la empresa emisora de la misma, en un archivo Json respetando el siguiente los siguientes campos" + template + "y consolidalo con" + text + ". Agregar un booleano que sea verdadero si la suma de los items es igual al importe total de la factura", img[0]], stream=True)
     try:
+        response = model.generate_content(["Extrae todos los datos e items de esta factura, donde en el encabezado aparecen los datos de la empresa emisora de la misma, en un archivo Json respetando el siguiente los siguientes campos" + template + "y consolidalo con" + text + ". Agregar un booleano que sea verdadero si la suma de los items es igual al importe total de la factura", img[0]], stream=True)
         response.resolve()
         # Extract the JSON part from the string
         json_part = response.text.split('```json\n', 1)[1].rsplit('\n```', 1)[0]
