@@ -8,6 +8,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
+  SUFFIX_IMAGE: prod-latest
 
 jobs:
   build:
@@ -31,4 +32,4 @@ jobs:
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ github.repository }}:${{ github.sha }}
-            ${{ env.REGISTRY }}/${{ github.repository }}:${{ vars.SUFFIX_IMAGE }}
+            ${{ env.REGISTRY }}/${{ github.repository }}:${{ env.SUFFIX_IMAGE }}
