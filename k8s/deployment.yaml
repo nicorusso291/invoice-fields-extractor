@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: flask-app
+  namespace: ocr
 spec:
   replicas: 1
   selector:
@@ -16,4 +17,4 @@ spec:
       - name: flask-app
         image: ghcr.io/nicolasrusso291/invoice-fields-extractor:prod-latest
         ports:
-        - containerPort: 80
+        - containerPort: 8000
