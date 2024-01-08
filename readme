@@ -16,4 +16,4 @@ Testing
 curl -X POST -F 'document=@path_to_your_document.pdf' http://127.0.0.1:5000/process_document
 
 IMPORTANT:
-You must provide an environment variable GOOGLE_API_KEY in order for this to work.
+You must provide an environment variable GOOGLE_API_KEY in order for this to work..
