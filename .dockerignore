@@ -1,0 +1,31 @@
+# VCS / CI
+.git
+.github
+.gitattributes
+.gitignore
+
+# Local Python artifacts
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets — never bake credentials into an image
+google_key.json
+RUN.env
+*.env
+
+# Training/debug data and stale pickled contexts — not needed at runtime,
+# and script.py no longer depends on train_images/ being present at startup
+train_images/
+input_images/
+*.pkl
+
+# Not needed inside the image
+k8s/
+docker-compose.yml
+Dockerfile*
+readme
+data_structure.txt
+.vscode/
+.idea/

@@ -1,14 +1,14 @@
-version: '3.8'
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile.dev
     volumes:
-      - .:/usr/src/app
+      - .:/app
+      # Mounted read-only at runtime instead of baked into the image.
+      # google_key.json is a real credential — see .dockerignore.
+      - ./google_key.json:/app/google_key.json:ro
     ports:
       - "5000:5000"
-    environment:
-      - FLASK_ENV=development
-      - FLASK_APP=script.py
-      - GOOGLE_API_KEY=asd
+    env_file:
+      - RUN.env
